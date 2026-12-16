@@ -1,0 +1,4 @@
+interface:
+  display_name: "Slack Standup Draft"
+  short_description: "Draft today’s async standup in Slack without sending it"
+  default_prompt: "Use $standup to draft my standup in Slack. Don't send it."
