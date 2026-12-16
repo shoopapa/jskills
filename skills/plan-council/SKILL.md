@@ -87,8 +87,10 @@ constraints, and this shared prompt:
 Append the member-specific line after the shared prompt (replacing the
 code-review lines in `council`):
 
-- **GPT Sol:** Don't be overly critical. If a failure requires a narrow timing
+- **Gemini Neon:** Don't be overly critical. If a failure requires a narrow timing
   window or an unusual sequence of actions, label it a nit.
+- **GPT-6.3 Astra:** Check whether the proposed steps depend on missing
+  prerequisites or incorrect assumptions about the codebase.
 - **Claude Opus:** Focus on where this design fails a real user or is more
   complex than necessary. Keep praise and confirmations to one line.
 

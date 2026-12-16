@@ -11,10 +11,10 @@ fixes until reviews return. If the user wants to discard the implementation
 and explore new ideas, skip fixes to code being replaced.
 
 Bring in three delegates to help with the user's request, usually for review
-or feedback. Use one strong model from each of three different providers, at
-high reasoning effort. If the user's instructions name council members, use
-those. Otherwise pick the latest flagship model from each provider, for
-example Claude Opus, GPT Sol, and Gemini Neon.
+or feedback. Default to Claude Opus, Gemini Neon, and GPT-6.3 Astra
+(`gpt-6.3-astra`) at high reasoning effort. Use the latest Opus and Gemini
+Neon releases, excluding the Orchestrator variant. Honor any council members
+the user explicitly names.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 `delegate_task` to start one delegate per model in parallel. Elsewhere, use
@@ -32,9 +32,11 @@ loses data or breaks security.
 
 Add a line for each member to its task, after any shared brief:
 
-- **GPT Sol:** Don't be overly critical. We don't need to address
+- **Gemini Neon:** Don't be overly critical. We don't need to address
   millisecond race conditions or rare timing edge cases; report those as nits.
   Save should and blocker for issues a user will plausibly hit.
+- **GPT-6.3 Astra:** Trace changed behavior across callers and identify
+  regressions that the current tests would miss.
 - **Claude Opus:** Hunt for bugs. Don't spend the review confirming that
   earlier fixes landed or listing what's correct; keep that to one line.
   Spend the effort finding new failure scenarios on paths the diff touches.
@@ -61,8 +63,8 @@ Rounds: 2
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
 | Claude Opus | 7/10 | 9/10 |
-| GPT Sol | 8/10 | 10/10 |
-| Gemini Neon | 7/10 | 9/10 |
+| Gemini Neon | 8/10 | 10/10 |
+| GPT-6.3 Astra | 7/10 | 9/10 |
 ```
 
 If a delegate gives no score, write `no score`. Do not invent one.

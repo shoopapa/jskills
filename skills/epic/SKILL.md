@@ -111,7 +111,7 @@ In T3 Code, start agents with `delegate_task` (`isolation: "worktree"`,
 
 A reviewer gets the PR, not your opinion of it. For risky diffs (security,
 permissions, data loss, concurrency), add a review from another model with
-the `sol-loop` skill. A merger has neither written nor reviewed the PR.
+the `review-loop` skill. A merger has neither written nor reviewed the PR.
 
 ## Shared machine rules
 
