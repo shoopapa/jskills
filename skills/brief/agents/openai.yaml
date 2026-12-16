@@ -1,0 +1,4 @@
+interface:
+  display_name: "Daily Sprint Brief"
+  short_description: "Recap recent work and prioritize today’s sprint tasks"
+  default_prompt: "Use $brief to summarize my recent work and recommend what to do today to meet the sprint goal."
