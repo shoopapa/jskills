@@ -3,7 +3,7 @@ name: brief
 description: Create a personal daily sprint brief from Jira, GitHub, Slack, and recent T3 Code threads. Use for morning planning, standup prep, or deciding what to tackle today to meet the sprint goal.
 ---
 
-Give the user a short, evidence-backed plan they can act on immediately. Work read-only. Leave tickets, branches, messages, and threads unchanged.
+Give the user a short, evidence-backed plan they can act on immediately. Work read-only. Leave tickets, branches, messages, and threads unchanged. The one exception is the standup draft described at the end.
 
 ## Establish scope
 
@@ -31,3 +31,7 @@ Lead with the date, sprint goal, deadline if known, and the biggest risk to reac
 - **Blockers and decisions** — Identify who can help when known and the specific ask. Omit if empty.
 
 Link evidence inline, keep recommendations distinct from commitments, and mention missing coverage briefly. Prefer a single screen. Skip activity that has no bearing on today's decisions or recent meaningful progress.
+
+## Standup
+
+After the brief, check the user's standup channel for a post of theirs since local midnight today. If there isn't one, run the `standup` skill with the Skill tool and reuse the evidence you just gathered. If there is one, skip it and say so in one line.
