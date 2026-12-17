@@ -9,6 +9,7 @@ Global agent skills with `~/.agents/skills` as the single source of truth across
 | `autopilot` | Keep a PR merge-ready by triaging comments, resolving conflicts, and fixing CI in a loop |
 | `babysit-pr` | Monitor a pull request through review and CI |
 | `brief` | Recap recent work and prioritize today’s sprint tasks using Jira, GitHub, Slack, and T3 Code |
+| `catch-up` | Revisit a thread, close obsolete work, or rebase and summarize what remains |
 | `council` | Multi-model review/consensus workflow |
 | `design-director` | Art direction and rendered visual review for UI, slides, reports, and visual artifacts |
 | `epic` | End-to-end epic planning and execution workflow |
