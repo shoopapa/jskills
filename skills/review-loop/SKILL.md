@@ -1,11 +1,11 @@
 ---
 name: review-loop
-description: Run iterative code review with Gemini Neon when the user requests a review loop or invokes review-loop.
+description: Run iterative code review with GPT-6.3 Astra by default when the user requests a review loop or invokes review-loop.
 ---
 
 # review-loop
 
-Use Gemini Neon to review changes before or after filing a pull request.
+Use GPT-6.3 Astra (`gpt-6.3-astra`) unless the user names another reviewer.
 Verify findings independently, keep fixes minimal, and push back on scope creep.
 
 ## Budget
@@ -17,7 +17,7 @@ Verify findings independently, keep fixes minimal, and push back on scope creep.
   the user asks.
 - Stop early if a round returns only nits. Declined nits and comment,
   doc, or format-only fixes need no new round.
-- One reviewer only. Neon must not start subagents or reviewers.
+- One reviewer only. The reviewer must not start subagents or reviewers.
 - Keep a ledger: id, severity, outcome, usage if returned. Never guess it.
 
 ## 1. Scope
@@ -39,19 +39,21 @@ Use one diff command all rounds. State intent and out-of-scope in 1-2
 sentences. Run covering checks. Do not send code this change breaks. Note
 missing or pre-failing checks in the brief.
 
-## 2. Start Neon
+## 2. Start the reviewer
 
-In T3, call `orchestrator_capabilities`. Pick the latest Gemini Neon (not the Orchestrator variant) unless the user
-named a version. Do not hardcode an ID. Record provider, model, and effort
-only if exposed. Use `delegate_task` every round (`role: "review"`,
-`mode: "async"`). Save `taskId`. New `clientRequestId` per round.
-`childThreadId` is storage, not the next target. Do not use
-`t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
+Use a native subagent when it supports the selected model and settings.
+Keep its ID. In Claude Code, use a custom subagent only if configured for
+the selected model.
 
-If T3 tools are not listed, try one direct capability call. Outside T3, use
-a native Neon subagent and keep its ID. In Claude Code, use a custom subagent
-only if it is set up to run Neon. If no route runs Neon, report the blocker. Do
-not substitute a model.
+When delegation through T3 is needed, check `orchestrator_capabilities`
+before the first delegation. Select the matching provider and set
+`target.model` to the selected model ID. Use `delegate_task` every round
+(`role: "review"`, `mode: "async"`). Save `taskId`. New `clientRequestId`
+per round. Do not use `t3_thread_send`, `create_threads`, or
+`t3_thread_launch` for review.
+
+If the selected model is unavailable, report the blocker without substituting
+another model. Record provider, model, and effort only if exposed.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
@@ -91,9 +93,9 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 Start one only if budget remains and a blocker or should is open, behavior code
 changed, or approval does not cover the current behavior diff. Use a fresh
-`delegate_task` in T3, or follow up the saved native ID. Send the round 1 brief,
+`delegate_task` for T3 delegates, or follow up the saved native ID. Send the round 1 brief,
 the ledger (`fixed:` / `disagree:` / `declined:` + evidence), the same base
-diff, and the change since last round. Tell Neon: open ids and changed code only.
+diff, and the change since last round. Ask the reviewer to check only open ids and changed code.
 Mark each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop and ship
@@ -107,7 +109,7 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
 blurb:
 
-`Reviewed with review-loop: <N> rounds with <model>. Neon verdict: approved`.
+`Reviewed with review-loop: <N> rounds with <model>. Verdict: approved`.
 
 Add `on <effort>` only if verified.
 

@@ -19,7 +19,7 @@ Global agent skills with `~/.agents/skills` as the single source of truth across
 | `leaving-pr-comments` | Guidelines for leaving concise, constructive GitHub PR comments |
 | `modernize` | Rebase and update older PRs |
 | `plan-council` | Draft a lean implementation plan and run a council design review without over-planning |
-| `review-loop` | Iterative code review with Gemini Neon |
+| `review-loop` | Iterative code review with GPT-6.3 Astra by default |
 | `split-to-prs` | Safely split a large branch or diff into smaller reviewable PRs |
 | `standup` | Draft the async Slack standup for the user to review and send |
 | `takeover` | Take over an existing PR, branch, or agent thread |
